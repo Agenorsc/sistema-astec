@@ -132,4 +132,12 @@ public class TicketService {
 
         return salva;
     }
+
+    @Transactional
+    public void excluirTicket(Long id) {
+        if (!ticketRepository.existsById(id)) {
+            throw new IllegalArgumentException("Ticket não encontrado com ID: " + id);
+        }
+        ticketRepository.deleteById(id);
+    }
 }

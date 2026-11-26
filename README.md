@@ -6,7 +6,7 @@
 [![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-green.svg)](https://www.thymeleaf.org/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-4.6.0-purple.svg)](https://getbootstrap.com/)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI-3.0%20Swagger-green.svg)](https://swagger.io/)
-[![Build Status](https://img.shields.io/badge/Tests-23%20Passed%20(100%25)-success.svg)]()
+[![Build Status](https://img.shields.io/badge/Tests-25%20Passed%20(100%25)-success.svg)]()
 
 **Instituição:** Centro Universitário - Católica de Santa Catarina  
 **Curso:** Engenharia de Software / Sistemas de Informação  
@@ -398,8 +398,8 @@ A API REST do Sistema Astec segue rigorosamente a semântica de verbos e código
 - **Java Development Kit (JDK):** Versão 17 instalada e configurada no `PATH`.
 - **Maven Wrapper:** Incluído no repositório (`mvnw` e `mvnw.cmd`).
 
-### 7.2 Execução dos Testes Automatizados (23 Testes)
-O projeto conta com **23 testes automatizados** abrangendo repositórios JPA, consultas avançadas, controllers Spring MVC, Bean Validation e carregamento do contexto Spring:
+### 7.2 Execução dos Testes Automatizados (25 Testes)
+O projeto conta com **25 testes automatizados** abrangendo repositórios JPA, consultas avançadas, controllers Spring MVC, Bean Validation, CRUD completo na Web e carregamento do contexto Spring:
 
 ```powershell
 # Executar a suíte de testes completa
@@ -410,9 +410,9 @@ Set-Location -Path "C:\Sistema Astec"
 **Resultado obtido:**
 ```text
 [INFO] Results:
-[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-[INFO] Total time: 8.208 s
+[INFO] Total time: 10.325 s
 ```
 
 ### 7.3 Inicialização da Aplicação

@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -50,6 +51,19 @@ public class EquipamentoWebController {
 
         Equipamento criado = equipamentoService.criarEquipamento(requisicao);
         redirectAttributes.addFlashAttribute("mensagemSucesso", "Equipamento '" + criado.getNome() + "' cadastrado com sucesso!");
+        return "redirect:/equipamentos";
+    }
+
+    @PostMapping("/{id}/excluir")
+    public String excluirEquipamento(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            equipamentoService.excluirEquipamento(id);
+            redirectAttributes.addFlashAttribute("mensagemSucesso", "Equipamento #" + id + " excluído com sucesso!");
+        } catch (IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("mensagemErro", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensagemErro", "Erro ao excluir equipamento: " + e.getMessage());
+        }
         return "redirect:/equipamentos";
     }
 }

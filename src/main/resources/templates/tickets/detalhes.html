@@ -303,10 +303,16 @@
                 </div>
             </div>
 
-            <div class="mt-4 mb-4">
+            <div class="mt-4 mb-4 d-flex justify-content-between align-items-center">
                 <a th:href="@{/home}" class="btn btn-outline-secondary">
                     <i class="fas fa-arrow-left mr-1"></i>Voltar ao Painel Geral
                 </a>
+                <form th:action="@{/tickets/{id}/excluir(id=${ticket.id})}" method="POST"
+                      onsubmit="return confirm('Deseja realmente excluir permanentemente este chamado? Esta ação não pode ser desfeita.');">
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="fas fa-trash-alt mr-1"></i>Excluir Chamado
+                    </button>
+                </form>
             </div>
 
         </div>

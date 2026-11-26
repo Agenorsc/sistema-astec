@@ -17,6 +17,12 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+            <div th:if="${mensagemErro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle mr-2"></i><span th:text="${mensagemErro}"></span>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
 
             <div class="card shadow-sm">
                 <div class="card-header bg-white font-weight-bold d-flex justify-content-between align-items-center">
@@ -36,11 +42,12 @@
                                     <th>Número de Série</th>
                                     <th>Categorias (@ManyToMany)</th>
                                     <th>Tags (@ElementCollection)</th>
+                                    <th class="text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:if="${#lists.isEmpty(equipamentos)}">
-                                    <td colspan="6" class="text-center py-4 text-muted">
+                                    <td colspan="7" class="text-center py-4 text-muted">
                                         Nenhum equipamento cadastrado.
                                     </td>
                                 </tr>
@@ -54,6 +61,14 @@
                                     </td>
                                     <td>
                                         <span th:each="tg : ${equip.tags}" class="badge badge-secondary mr-1" th:text="${tg}">Dell</span>
+                                    </td>
+                                    <td class="text-right">
+                                        <form th:action="@{/equipamentos/{id}/excluir(id=${equip.id})}" method="POST" style="display:inline;"
+                                              onsubmit="return confirm('Deseja realmente excluir este equipamento?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir Equipamento">
+                                                <i class="fas fa-trash-alt mr-1"></i>Excluir
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
                             </tbody>

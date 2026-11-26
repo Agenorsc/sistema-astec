@@ -137,6 +137,17 @@ public class TicketWebController {
         return "redirect:/tickets/" + id;
     }
 
+    @PostMapping("/{id}/excluir")
+    public String excluirTicket(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            ticketService.excluirTicket(id);
+            redirectAttributes.addFlashAttribute("mensagemSucesso", "Chamado #" + id + " excluído com sucesso!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensagemErro", "Erro ao excluir chamado: " + e.getMessage());
+        }
+        return "redirect:/home";
+    }
+
     private void carregarDadosFormulario(Model model) {
         List<Usuario> clientes = usuarioRepository.findByPerfil(PerfilEnum.CLIENTE);
         model.addAttribute("clientes", clientes);

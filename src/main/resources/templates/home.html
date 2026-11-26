@@ -17,6 +17,12 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+            <div th:if="${mensagemErro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle mr-2"></i><span th:text="${mensagemErro}"></span>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
 
             <!-- Métricas / Cards de Estatística (Spring Data countByStatus) -->
             <div class="row mb-4">
@@ -143,9 +149,17 @@
                                     </td>
                                     <td th:text="${#temporals.format(t.dataAbertura, 'dd/MM/yyyy HH:mm')}">20/11/2026 14:00</td>
                                     <td class="text-right">
-                                        <a th:href="@{/tickets/{id}(id=${t.id})}" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-eye mr-1"></i>Detalhes
-                                        </a>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a th:href="@{/tickets/{id}(id=${t.id})}" class="btn btn-outline-primary" title="Visualizar Detalhes">
+                                                <i class="fas fa-eye mr-1"></i>Detalhes
+                                            </a>
+                                            <form th:action="@{/tickets/{id}/excluir(id=${t.id})}" method="POST" style="display:inline;"
+                                                  onsubmit="return confirm('Deseja realmente excluir permanentemente este chamado?');">
+                                                <button type="submit" class="btn btn-outline-danger" title="Excluir Chamado">
+                                                    <i class="fas fa-trash-alt mr-1"></i>Excluir
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             </tbody>

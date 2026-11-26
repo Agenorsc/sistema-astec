@@ -21,6 +21,9 @@ public class EquipamentoService {
     @Autowired
     private CategoriaEquipamentoRepository categoriaRepository;
 
+    @Autowired
+    private br.com.astec.repository.TicketRepository ticketRepository;
+
     public List<Equipamento> listarTodos() {
         return equipamentoRepository.findAll();
     }
@@ -41,5 +44,15 @@ public class EquipamentoService {
             eq.setCategorias(cats);
         }
         return equipamentoRepository.save(eq);
+    }
+
+    @Transactional
+    public void excluirEquipamento(Long id) {
+        Equipamento eq = equipamentoRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Equipamento não encontrado com ID: " + id));
+        if (ticketRepository.countByEquipamento(eq) > 0) {
+            throw new IllegalStateException("Não é possível excluir este equipamento pois existem chamados técnicos vinculados a ele.");
+        }
+        equipamentoRepository.delete(eq);
     }
 }

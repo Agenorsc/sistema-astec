@@ -115,4 +115,32 @@ public class TicketWebControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
     }
+
+    @Test
+    @DisplayName("POST /tickets/{id}/excluir deve excluir o chamado e redirecionar para /home (CRUD Completo Web)")
+    public void testExcluirTicketWeb() throws Exception {
+        Usuario cliente = usuarioRepository.findByPerfil(PerfilEnum.CLIENTE).get(0);
+        Equipamento eq = equipamentoRepository.findAll().get(0);
+
+        Ticket temp = new Ticket(null, "TK-EXCLUIR-01", "Chamado Temporário Para Exclusão", "Descrição temporária",
+                TipoAtendimentoEnum.CORRETIVA, UrgenciaEnum.BAIXA, StatusTicketEnum.ABERTO, cliente, eq);
+        temp = ticketRepository.save(temp);
+
+        mockMvc.perform(post("/tickets/" + temp.getId() + "/excluir"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/home"))
+                .andExpect(flash().attributeExists("mensagemSucesso"));
+    }
+
+    @Test
+    @DisplayName("POST /equipamentos/{id}/excluir com equipamento sem chamados deve excluir e redirecionar (CRUD Completo Web)")
+    public void testExcluirEquipamentoSemChamadosWeb() throws Exception {
+        Equipamento novoEq = new Equipamento(null, "Equipamento Teste Exclusao", "Mod-999", "SN-DEL-TEST");
+        novoEq = equipamentoRepository.save(novoEq);
+
+        mockMvc.perform(post("/equipamentos/" + novoEq.getId() + "/excluir"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/equipamentos"))
+                .andExpect(flash().attributeExists("mensagemSucesso"));
+    }
 }
